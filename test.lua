@@ -5,9 +5,9 @@ assert(stat and stat.type == 'directory' and stat.mode % 512 == 448
   and vim.fs.basename(sandbox):match('^wolts%-nvim%-')
   and vim.uv.fs_realpath(vim.env.HOME) == sandbox .. '/home'
   and vim.uv.fs_realpath(vim.env.WOLTSPACE_WOLTS_DIR) == sandbox .. '/wolts',
-  'private test root required; run pytest nvim/test_plugin.py')
+  'private test root required; run pytest test_plugin.py')
 assert(not vim.env.WOLTSPACE_LODGE_KEY and not vim.env.WOLTSPACE_WOLT_SESSION and not vim.env.WOLT_SESSION)
-local url = assert(vim.env.WOLTS_TEST_URL, 'run pytest nvim/test_plugin.py')
+local url = assert(vim.env.WOLTS_TEST_URL, 'run pytest test_plugin.py')
 local root = vim.fn.fnamemodify(debug.getinfo(1, 'S').source:sub(2), ':p:h')
 vim.opt.runtimepath:append(root)
 local M, notices, commands = require('wolts'), {}, {}

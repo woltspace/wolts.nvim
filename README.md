@@ -1,6 +1,8 @@
 # wolts.nvim
 
-Talk to your woltspace wolts from Neovim, like a Claude / Codex side panel.
+[![CI](https://github.com/woltspace/wolts.nvim/actions/workflows/ci.yml/badge.svg)](https://github.com/woltspace/wolts.nvim/actions/workflows/ci.yml)
+
+Talk to your [woltspace](https://github.com/jerpint/woltspace) wolts from Neovim, like a Claude / Codex side panel.
 
 - Pick any wolt in any of your lodges, then a live session, a resting one (woken for you) or a new one.
 - The session opens in a terminal split on the right: it is the real session (`tmux attach`), the same one `woltspace tui` shows.
@@ -23,25 +25,21 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
 {
-  'jerpint/woltspace',
-  name = 'wolts.nvim',
-  config = function(plugin)
-    vim.opt.runtimepath:append(plugin.dir .. '/nvim')
-    require('wolts').setup()
-  end,
+  'woltspace/wolts.nvim',
+  opts = {},
 }
 ```
+
+Pass any [setup options](#setup) inside `opts = { ... }`.
 
 With the built-in `vim.pack` (Neovim 0.12+):
 
 ```lua
-vim.pack.add { 'https://github.com/jerpint/woltspace' }
-vim.opt.runtimepath:append(vim.pack.get({ 'woltspace' })[1].path .. '/nvim')
+vim.pack.add { 'https://github.com/woltspace/wolts.nvim' }
 require('wolts').setup()
 ```
 
-Or by hand: add `<woltspace-checkout>/nvim` to `runtimepath`, then call `require('wolts').setup()`.
-These recipes require a revision containing `nvim/`; for an unmerged contribution, use the contributor's fork and plugin branch instead of upstream.
+Or by hand: add `<wolts.nvim-checkout>` to `runtimepath`, then call `require('wolts').setup()`.
 
 ## Keys
 
@@ -211,7 +209,11 @@ The Alt keys reach Neovim only if the terminal sends Option as Alt:
 
 ## Verification
 
-For a focused smoke, with Neovim 0.11+ on PATH and pytest installed: `python -m pytest -q nvim/test_plugin.py`. It creates private temporary home/data directories, clears inherited lodge credentials and session identifiers, and uses a loopback dummy API plus a harmless terminal process. Inherited key/config sentinels are checked for changes; direct Lua runs outside the private fixture are refused. No real lodge or model is used.
+For a focused smoke, with Neovim 0.11+ on PATH and pytest installed: `python -m pytest -q test_plugin.py`. It creates private temporary home/data directories, clears inherited lodge credentials and session identifiers, and uses a loopback dummy API plus a harmless terminal process. Inherited key/config sentinels are checked for changes; direct Lua runs outside the private fixture are refused. No real lodge or model is used.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ## Author
 
